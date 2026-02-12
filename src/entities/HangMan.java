@@ -5,55 +5,47 @@ import java.util.List;
 import java.util.Random;
 
 public class HangMan {
+    public List<Character> listChar = new ArrayList<>();
+    public List<Character> listMask = new ArrayList<>();
 
-	public int LetterCount;
-	public List<String> listWord = new ArrayList<>();
-	public List<Character> listChar = new ArrayList();
-	
-	public HangMan() {};
-	
-	public HangMan(int letterCount) {
-		super();
-		LetterCount = letterCount;
-	}
+    public HangMan() {}
 
-	public int getLetterCount() {
-		return LetterCount;
-	}
+    public void creatWord(List<String> palavras) {
+        listChar.clear(); 
+        Random random = new Random();
+        String palavraSorteada = palavras.get(random.nextInt(palavras.size()));
 
-	public void setLetterCount(int letterCount) {
-		LetterCount = letterCount;
-	}
-	
-	public List createList() {
-		String word = "Banana";
-		listWord.add(word);
-		return listWord;
-	};
-	
-	public List creatWord() {
-		Random random = new Random();
-		int indiceSorteado = random.nextInt(listWord.size());
-		String palavraSorteada = listWord.get(indiceSorteado);
-		
-		for (char c : palavraSorteada.toCharArray()) {
-			listChar.add(c);
-		}
-		return listChar;
-	}
-	
-	public List showAWord() {
-		String palavraPontilhada = null;
-		for (char c : listChar) {
-			System.out.println("-");
-		}
-		return listChar;
-			
-		
-	}
-	
-	public void checkLetter(String letter) { 
-	
-}
-	
+        for (char c : palavraSorteada.toCharArray()) {
+            listChar.add(c);
+        }
+    }
+    
+    public void createMask() {
+        listMask.clear(); 
+        for (int i = 0; i < listChar.size(); i++) {
+            listMask.add('-'); 
+        }
+    }
+
+    public void showAWord() {
+        for (char c : listMask) {
+            System.out.print(c + " ");
+        }
+        System.out.println(); 
+    }
+
+    public boolean checkLetter(char letter) {
+        boolean encontrou = false;
+        for (int i = 0; i < listChar.size(); i++) {
+            if (listChar.get(i) == letter) {
+                listMask.set(i, letter);
+                encontrou = true;
+            }
+        }
+        return encontrou;
+    }
+
+    public boolean isWinner() {
+        return !listMask.contains('-'); 
+    }
 }
